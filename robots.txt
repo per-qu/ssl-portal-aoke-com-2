@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://per-qu.github.io/ssl-portal-aoke-com-2/sitemap.xml

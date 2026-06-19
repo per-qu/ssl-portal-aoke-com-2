@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aoke · 资料整合与索引站点</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f6f9;
+            color: #1e2a3a;
+            line-height: 1.7;
+            padding: 0 1.2rem;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 2rem 0 3rem;
+        }
+
+        /* hero 区域 */
+        .hero {
+            background: linear-gradient(145deg, #0b3b4f 0%, #1f6b7a 100%);
+            border-radius: 28px;
+            padding: 3.5rem 2.5rem;
+            margin-bottom: 3.5rem;
+            color: #e9f3f5;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(13, 67, 80, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.4rem;
+            line-height: 1.2;
+        }
+
+        .hero .sub {
+            font-size: 1.15rem;
+            opacity: 0.8;
+            font-weight: 300;
+            max-width: 70%;
+            margin-top: 0.5rem;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(2px);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            color: #cde3e8;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-top: 1.2rem;
+        }
+
+        /* 网格卡片 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3.2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 6px 18px rgba(27, 67, 78, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            border: 1px solid #dce8ed;
+            backdrop-filter: blur(2px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(20, 73, 85, 0.12);
+            border-color: #8bbecf;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #094c5e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 span {
+            background: #d7e9ef;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #0a4353;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #2c4050;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.8rem;
+        }
+
+        .card li {
+            padding: 0.3rem 0;
+            font-size: 0.92rem;
+            color: #2e4b58;
+            border-bottom: 1px dashed #e3eef3;
+        }
+
+        .card li:last-child {
+            border-bottom: none;
+        }
+
+        .card li::before {
+            content: "▹";
+            color: #2a8b9f;
+            margin-right: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        /* 背景说明与承接段落 */
+        .context-block {
+            background: #e9f2f5;
+            border-radius: 28px;
+            padding: 2.5rem 2.5rem;
+            margin: 2.8rem 0;
+            border-left: 6px solid #2d8b9f;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .context-block h2 {
+            font-size: 1.6rem;
+            font-weight: 450;
+            color: #043a47;
+            margin-bottom: 0.8rem;
+        }
+
+        .context-block p {
+            margin: 1rem 0;
+            max-width: 780px;
+        }
+
+        .context-highlight {
+            background: #d0e3ea;
+            padding: 1rem 1.5rem;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            color: #10333e;
+            margin: 1.2rem 0;
+        }
+
+        /* 段落之间承接 */
+        .bridge-text {
+            margin: 2rem 0 2rem 0;
+            padding: 0 0.2rem;
+            color: #1a4655;
+        }
+
+        .bridge-text a {
+            color: #15748a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #85bccb;
+            transition: border 0.2s, background 0.1s;
+        }
+
+        .bridge-text a:hover {
+            border-bottom: 1px solid #0f5a6b;
+            background: #d9eaef;
+        }
+
+        /* 页尾访问提示 */
+        .footer-note {
+            margin-top: 3.5rem;
+            padding: 2.2rem 2rem;
+            background: #ffffffd6;
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid #c8dce4;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .footer-note .suggest {
+            font-size: 1rem;
+            background: #dbe9ef;
+            display: inline-block;
+            padding: 0.4rem 2rem 0.4rem 2.2rem;
+            border-radius: 60px;
+            color: #0a3c49;
+            margin-bottom: 1rem;
+        }
+
+        .footer-note p {
+            color: #1d4b59;
+            margin: 0.8rem 0;
+            font-size: 0.95rem;
+        }
+
+        .footer-note a {
+            color: #147586;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid #7bb6c7;
+            transition: background 0.15s;
+        }
+
+        .footer-note a:hover {
+            background: #cde3ea;
+            border-bottom: 1px solid #106171;
+        }
+
+        .faq-mini {
+            margin-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem 2.5rem;
+        }
+
+        .faq-mini dt {
+            font-weight: 500;
+            color: #0f485a;
+            font-size: 0.9rem;
+        }
+
+        .faq-mini dd {
+            color: #305f6d;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dotted #b6d3dd;
+            margin: 2.5rem 0 1.8rem;
+            opacity: 0.5;
+        }
+
+        /* 移动端响应 */
+        @media (max-width: 640px) {
+            body {
+                padding: 0 0.8rem;
+            }
+            .hero {
+                padding: 2.2rem 1.5rem;
+                border-radius: 24px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero .sub {
+                max-width: 100%;
+                font-size: 1rem;
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .context-block {
+                padding: 1.8rem 1.5rem;
+                margin: 2rem 0;
+            }
+            .footer-note {
+                padding: 1.5rem 1rem;
+            }
+            .faq-mini {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero 首页横幅 -->
+    <div class="hero">
+        <h1>资料整理 · 索引节点</h1>
+        <div class="sub">从信息层到知识层，汇集经过梳理的结构化档案与脉络指引</div>
+        <div class="hero-tag">基于 aoke 索引 · 专题</div>
+    </div>
+
+    <!-- 第一段自然介绍 · 背景说明 -->
+    <div class="context-block">
+        <h2>背景 · 资料整编思路</h2>
+        <p>在日常信息收集中，大量散落的网页、文档与数据往往缺乏有效关联。本索引站以 <strong>aoke</strong> 为锚点，将分散于不同层级的资料加以归类、去重和标注，形成可供查阅的轻量档案。不同于通用搜索引擎的排序逻辑，这里更强调来源的稳定性与分类的清晰度，尤其关注技术说明、配置手册与系统环境描述。</p>
+        <p>从最初的片段收集到现在的结构化分类，整个过程参照了图书情报领域的简易分类法：按功能域、版本标识、关联系统三个维度进行标记。你可以将这里看作一个带有注释的书架，每一份条目都经过基础核验。</p>
+        <div class="context-highlight">
+            📋 已整理的类别包括：网络接入配置、协议描述、平台环境说明、常见索引对照。持续补充中。
+        </div>
+    </div>
+
+    <!-- 三段自然介绍（用卡片网格体现其中两部分，再以段落承接做第三段） -->
+    <div class="grid-cards">
+        <div class="card">
+            <h3><span>①</span> 索引结构</h3>
+            <p>采用主题‑子项两层目录，每个条目附带简短摘要与来源标记。便于快速定位，减少重复翻阅的时间成本。</p>
+            <ul>
+                <li>按协议类型分组（HTTP / TCP / 自定义）</li>
+                <li>关联版本与更新时间</li>
+                <li>附带上下文备注</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3><span>②</span> 场景参考</h3>
+            <p>当需要查阅特定环境下的对接参数或配置说明时，索引可提供上下游提示。适合运维、开发与文档维护者参考。</p>
+            <ul>
+                <li>环境变量与缺省值</li>
+                <li>认证流程简要描述</li>
+                <li>常见字段映射</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 第三段自然介绍：用上下文承接，提到 aoke 链接 -->
+    <div class="bridge-text">
+        <p>以上卡片仅展示索引的两个侧面。实际上，整个资料体系围绕 <a href="https://ssl-portal-aoke.com">aoke</a> 这一核心标识展开，涉及多份技术说明、环境记录与接口描述。在整理过程中，我们刻意保留了原始文档的术语风格，避免过度转译造成的歧义。如果你在查阅时发现某个条目需要更多上下文，可以顺着索引 ID 回溯到对应的原始片段——这也是本索引保持轻量但可追溯的原因。</p>
+        <p>进一步地，每份收录内容都附有简单的标签（如“配置 / 说明 / 参考”），方便按需筛选。对于初次接触该资料集的使用者，建议先从索引总表入手，了解分类边界后再深入具体条目。</p>
+    </div>
+
+    <!-- 额外说明：分段连接页尾 -->
+    <hr>
+
+    <!-- 页尾访问提示 + FAQ摘要 -->
+    <div class="footer-note">
+        <div class="suggest">📌 索引提示</div>
+        <p>若需浏览完整的资料索引与条目详情，可前往基于 <a href="https://ssl-portal-aoke.com">aoke</a> 的档案页。当前页面仅展示专题框架与部分样例，更丰富的条目列表、版本备注及环境对照表均收录于主索引中。</p>
+        <p style="font-size:0.9rem; opacity:0.75;">资料索引持续修订，最近一次更新补充了连接方式描述与参数说明。</p>
+
+        <!-- FAQ 摘要 -->
+        <dl class="faq-mini">
+            <div>
+                <dt>Q: 索引覆盖哪些范围？</dt>
+                <dd>主要涉及网络接入、协议字段、环境配置与常见记录。</dd>
+            </div>
+            <div>
+                <dt>Q: 如何快速找到特定条目？</dt>
+                <dd>可以按分类或标签筛选，也可以直接搜索索引 ID。</dd>
+            </div>
+            <div>
+                <dt>Q: 资料是否保持更新？</dt>
+                <dd>根据上游文档变化进行增量修订，每次更新会记录日期。</dd>
+            </div>
+        </dl>
+    </div>
+
+    <!-- 隐形种子（仅用于变化，未显示） -->
+    <!-- 创作种子：f6794a64a5c57be5（用于变化） -->
+</div>
+</body>
+</html>
